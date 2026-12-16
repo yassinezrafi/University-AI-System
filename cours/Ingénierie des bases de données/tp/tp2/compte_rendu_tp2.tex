@@ -1,0 +1,325 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.1cm,headheight=20pt,headsep=18pt,footskip=24pt]{geometry}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{array}
+
+\renewcommand{\contentsname}{Table des matières}
+\renewcommand{\tablename}{Tableau}
+\renewcommand{\figurename}{Figure}
+
+\definecolor{primary}{RGB}{15, 45, 95}
+\definecolor{accent}{RGB}{37, 99, 235}
+\definecolor{tealaccent}{RGB}{13, 148, 136}
+\definecolor{tealbg}{RGB}{240, 253, 250}
+\definecolor{notebg}{RGB}{239, 246, 255}
+\definecolor{sqlkw}{RGB}{0, 70, 150}
+\definecolor{sqlstr}{RGB}{163, 21, 21}
+\definecolor{sqlcmt}{RGB}{75, 115, 85}
+\definecolor{sqlbg}{RGB}{248, 250, 252}
+\definecolor{bordergray}{RGB}{203, 213, 225}
+\definecolor{mutedtext}{RGB}{71, 85, 105}
+
+\makeatletter
+\def\ps@reportstyle{%
+  \def\@oddhead{\vbox to \headheight{\vfill\hbox to \textwidth{\small\sffamily\color{mutedtext}Compte Rendu -- TP 2 : Fonctions de groupe\hfill Mohamed Yassine Zrafi \,|\, ATD4TP8}\vspace{4pt}\color{bordergray}\hrule height 0.6pt}}%
+  \def\@oddfoot{\vbox to \footskip{\color{bordergray}\hrule height 0.6pt\vspace{5pt}\hbox to \textwidth{\small\sffamily\color{mutedtext}Ingénierie des Bases de Données -- LGLSI2\hfill Page \thepage}\vfill}}%
+  \let\@evenhead\@oddhead
+  \let\@evenfoot\@oddfoot
+}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.2ex \@plus -1ex \@minus -.2ex}%
+  {1.6ex \@plus .2ex}%
+  {\normalfont\Large\sffamily\bfseries\color{primary}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.4ex \@plus -0.8ex \@minus -.2ex}%
+  {1.0ex \@plus .2ex}%
+  {\normalfont\large\sffamily\bfseries\color{accent}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-1.8ex \@plus -0.5ex \@minus -.2ex}%
+  {0.6ex \@plus .2ex}%
+  {\normalfont\normalsize\sffamily\bfseries\color{primary}}}
+\makeatother
+
+\lstdefinelanguage{OracleSQL}{
+    morekeywords={
+        CREATE, TABLE, ALTER, ADD, MODIFY, CONSTRAINT, PRIMARY, KEY, FOREIGN,
+        REFERENCES, CHECK, NOT, NULL, IN, BETWEEN, AND, OR, SELECT, FROM, WHERE,
+        ORDER, BY, ASC, DESC, LIKE, JOIN, LEFT, ON, GROUP, HAVING, COUNT, SUM,
+        AVG, MIN, MAX, ROUND, DISTINCT, EXTRACT, YEAR, MONTH, UPPER, LOWER, TRIM,
+        INSERT, INTO, VALUES, UPDATE, SET, DELETE, TO_DATE, COMMIT, NUMBER,
+        VARCHAR2, DATE
+    },
+    sensitive=false,
+    morestring=[b]',
+    morecomment=[l]--
+}
+
+\lstset{
+    language=OracleSQL,
+    backgroundcolor=\color{sqlbg},
+    frame=single,
+    framerule=0.6pt,
+    rulecolor=\color{bordergray},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{sqlkw}\bfseries,
+    stringstyle=\color{sqlstr},
+    commentstyle=\color{sqlcmt}\itshape,
+    numbers=left,
+    numberstyle=\tiny\sffamily\color{mutedtext},
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    tabsize=4,
+    xleftmargin=14pt,
+    xrightmargin=4pt,
+    framexleftmargin=10pt,
+    aboveskip=6pt,
+    belowskip=6pt,
+    literate=
+      {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {ë}{{\"e}}1
+      {à}{{\`a}}1 {â}{{\^a}}1 {ç}{{\c{c}}}1
+      {î}{{\^i}}1 {ï}{{\"i}}1 {ô}{{\^o}}1 {ù}{{\`u}}1 {û}{{\^u}}1
+      {É}{{\'E}}1 {È}{{\`E}}1 {Ê}{{\^E}}1 {À}{{\`A}}1
+}
+
+\newcommand{\qtitle}[1]{%
+    \vspace{7pt}\noindent%
+    \textcolor{accent}{\rule[-2pt]{3pt}{11pt}}\hspace{6pt}%
+    {\sffamily\bfseries\color{primary}#1}\par\nobreak\vspace{2pt}%
+}
+
+\newcommand{\resultbox}[1]{%
+    \begin{tcolorbox}[
+        colback=tealbg, colframe=tealaccent,
+        leftrule=3pt, rightrule=0.4pt, toprule=0.4pt, bottomrule=0.4pt,
+        arc=2pt, left=8pt, right=8pt, top=5pt, bottom=5pt,
+        before skip=2pt, after skip=8pt
+    ]
+    \small\textbf{\sffamily\color{tealaccent}Résultat attendu :} #1
+    \end{tcolorbox}%
+}
+
+\pagestyle{reportstyle}
+\def\arraystretch{1.35}
+
+\begin{document}
+
+\begin{titlepage}
+    \begin{tikzpicture}[remember picture,overlay]
+        \fill[primary] (current page.north west) rectangle ([yshift=-5.1cm]current page.north east);
+        \fill[accent] ([yshift=-5.1cm]current page.north west) rectangle ([yshift=-5.32cm]current page.north east);
+        \fill[primary] ([yshift=1.4cm]current page.south west) rectangle (current page.south east);
+        \node[anchor=center, text=white, font=\sffamily\large] at ([yshift=0.7cm]current page.south) {Année universitaire 2026--2027};
+    \end{tikzpicture}
+
+    \vspace*{-0.3cm}
+    \begin{center}
+        {\color{white}\Large\sffamily\bfseries COMPTE RENDU DE TRAVAUX PRATIQUES\par}
+        \vspace{0.3cm}
+        {\color{white}\large\sffamily Faculté des Sciences de Monastir -- Département d'Informatique\par}
+        \vspace{0.15cm}
+        {\color{white!80!accent}\normalsize\sffamily Ingénierie des Bases de Données \quad|\quad LGLSI2 \quad|\quad Groupe : ATD4TP8\par}
+    \end{center}
+
+    \vspace{3.8cm}
+
+    \begin{center}
+        \begin{tcolorbox}[
+            width=4.2cm, halign=center,
+            colback=accent, colframe=accent, arc=8pt,
+            top=4pt, bottom=4pt
+        ]
+            {\color{white}\sffamily\bfseries\large TP N° 2}
+        \end{tcolorbox}
+        \vspace{0.4cm}
+        {\Huge\sffamily\bfseries\color{primary} Fonctions de groupe\par}
+        \vspace{0.35cm}
+        {\large\sffamily\color{mutedtext} Gestion Bancaire \& Gestion des Ventes\par}
+    \end{center}
+
+    \vspace{1.8cm}
+
+    \begin{tcolorbox}[
+        colback=sqlbg, colframe=accent,
+        leftrule=4pt, rightrule=0.6pt, toprule=0.6pt, bottomrule=0.6pt,
+        arc=3pt, left=14pt, right=14pt, top=12pt, bottom=12pt
+    ]
+        \begin{tabular}{@{}>{\sffamily\bfseries\color{primary}}r@{\hspace{14pt}}p{9.8cm}@{}}
+            Réalisé par : & \textbf{Mohamed Yassine Zrafi} \\
+            Groupe : & \textbf{ATD4TP8} \\
+            Encadré par : & Mme E. HKIRI \\
+            Fichiers SQL : & \texttt{01\_banque\_ddl\_dml.sql}, \texttt{02\_banque\_requetes.sql}, \texttt{03\_vente\_requetes.sql} \\
+            Environnement : & Oracle SQL / SQL Developer \\
+        \end{tabular}
+    \end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introduction et objectifs}
+Ce compte rendu présente la réalisation du \textbf{TP 2 : Fonctions de groupe}, articulé autour de deux études de cas sous Oracle SQL : la gestion bancaire (LDD, LMD et interrogations) et la gestion des ventes (statistiques, regroupements et sous-requêtes).
+
+\begin{tcolorbox}[
+    colback=sqlbg, colframe=primary,
+    leftrule=3pt, rightrule=0.6pt, toprule=0.6pt, bottomrule=0.6pt,
+    arc=3pt, left=10pt, right=10pt, top=8pt, bottom=8pt,
+    title={\sffamily\bfseries Objectifs pédagogiques},
+    coltitle=white, colbacktitle=primary
+]
+\begin{itemize}
+    \item Consolider la création de tables avec contraintes d'intégrité (\texttt{PRIMARY KEY}, \texttt{FOREIGN KEY}, \texttt{CHECK}, \texttt{NOT NULL}).
+    \item Manipuler les données via \texttt{INSERT}, \texttt{UPDATE} et \texttt{DELETE}.
+    \item Maîtriser les fonctions d'agrégation (\texttt{COUNT}, \texttt{SUM}, \texttt{AVG}, \texttt{MIN}, \texttt{MAX}).
+    \item Effectuer des regroupements avec \texttt{GROUP BY}, filtrer des groupes avec \texttt{HAVING} et rédiger des requêtes combinant jointures et sous-requêtes.
+\end{itemize}
+\end{tcolorbox}
+
+\section{Partie 1 : Étude de Cas 1 -- Gestion Bancaire}
+
+\subsection{Présentation du schéma}
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|>{\ttfamily}l|>{\ttfamily}p{4.8cm}|>{\ttfamily}p{4.4cm}|p{3.8cm}|}
+        \noalign{\hrule height 1.2pt}
+        \normalfont\sffamily\bfseries\textcolor{primary}{Table} &
+        \normalfont\sffamily\bfseries\textcolor{primary}{Clé primaire} &
+        \normalfont\sffamily\bfseries\textcolor{primary}{Clés étrangères} &
+        \sffamily\bfseries\textcolor{primary}{Rôle} \\
+        \noalign{\hrule height 1.0pt}
+        AGENCE & NUM\_AGENCE & \normalfont -- & Liste des agences bancaires \\
+        \hline
+        CLIENT & NUM\_CLIENT & \normalfont -- & Informations des clients \\
+        \hline
+        COMPTE & (NUM\_CLIENT, NUM\_COMPTE, NUM\_AGENCE) & NUM\_CLIENT, NUM\_AGENCE & Comptes et soldes associés \\
+        \noalign{\hrule height 1.2pt}
+    \end{tabular}
+    \caption{Schéma relationnel de la gestion bancaire}
+\end{table}
+
+\subsection{Exercice 1 : DDL et DML (\texttt{01\_banque\_ddl\_dml.sql})}
+
+\qtitle{1. Création des tables et contraintes}
+Création des tables \texttt{AGENCE}, \texttt{CLIENT} et \texttt{COMPTE} avec les contraintes \texttt{NOT NULL} sur les noms et villes, et \texttt{SOLDE >= 0} sur les comptes.
+\lstinputlisting[firstline=1,lastline=20]{01_banque_ddl_dml.sql}
+
+\qtitle{2. Insertion des données initiales}
+Insertion des 5 agences, des 5 clients et des 5 comptes initiaux.
+\lstinputlisting[firstline=22,lastline=47]{01_banque_ddl_dml.sql}
+
+\qtitle{3. Mises à jour et ajouts, et 4. Suppression}
+Ajout du client N°~6 (\texttt{Soussi}), création de son compte N°~6 à l'agence N°~5 avec un solde nul, augmentation de $5\%$ du solde des comptes de l'agence N°~5, puis suppression des comptes dont le solde est nul et validation par \texttt{COMMIT}.
+\lstinputlisting[firstline=49,lastline=60]{01_banque_ddl_dml.sql}
+
+\subsection{Exercice 2 : Interrogations et Regroupements (\texttt{02\_banque\_requetes.sql})}
+
+\qtitle{1. Numéros uniques des agences ayant des comptes clients}
+\lstinputlisting[firstline=1,lastline=2]{02_banque_requetes.sql}
+\resultbox{agences \texttt{1, 2, 3, 4, 5}.}
+
+\qtitle{2. Nombre de clients habitant à « Tunis »}
+\lstinputlisting[firstline=4,lastline=6]{02_banque_requetes.sql}
+\resultbox{$1$ (\texttt{Tounsi}).}
+
+\qtitle{3. Nombre de clients n'ayant pas renseigné leur ville}
+\lstinputlisting[firstline=8,lastline=10]{02_banque_requetes.sql}
+\resultbox{$0$ (la contrainte \texttt{NOT NULL} impose une ville pour chaque client).}
+
+\qtitle{4. Solde moyen par agence (strictement supérieur à 10\,000)}
+\lstinputlisting[firstline=12,lastline=15]{02_banque_requetes.sql}
+\resultbox{agences \texttt{2} ($20\,000$), \texttt{3} ($30\,000$), \texttt{4} ($40\,000$) et \texttt{5} ($52\,500$).}
+
+\qtitle{5. Total des soldes par agence (ordre décroissant) pour les agences ayant plus de 1 client}
+\lstinputlisting[firstline=17,lastline=21]{02_banque_requetes.sql}
+\resultbox{aucune ligne après la suppression du compte N°~6 (chaque agence ne possède qu'un seul client).}
+
+\qtitle{6. Total des soldes du client N° 1 à l'agence N° 1}
+\lstinputlisting[firstline=23,lastline=26]{02_banque_requetes.sql}
+\resultbox{$10\,000$.}
+
+\qtitle{7. Clients nés en octobre, habitant à « Nabeul » et dont le nom se termine par « mi »}
+\lstinputlisting[firstline=28,lastline=32]{02_banque_requetes.sql}
+\resultbox{client \texttt{4} (\texttt{Alimi}, né le \texttt{27/10/1985}, \texttt{Nabeul}).}
+
+\qtitle{8. Informations du client le plus âgé}
+\lstinputlisting[firstline=34,lastline=39]{02_banque_requetes.sql}
+\resultbox{\texttt{Tounsi}, numéro \texttt{2}, né le \texttt{13/10/1956}.}
+
+\section{Partie 2 : Étude de Cas 2 -- Gestion des Ventes}
+
+\subsection{Présentation du schéma}
+Les tables \texttt{CLIENT(codc, nom, CA)}, \texttt{PRODUIT(codp, lib, pu, qtes, seuil)}, \texttt{COMMANDE(numc, codc, datc)}, \texttt{PC(numc, codp, qtec)} et \texttt{FACTURE(numf, codc, montf, datf)} sont supposées déjà existantes et peuplées dans la base.
+
+\subsection{Exercice 3 : Fonctions d'Agrégation et Regroupements (\texttt{03\_vente\_requetes.sql})}
+
+\subsubsection*{Section A : Statistiques Générales}
+
+\qtitle{1. Nombre total de clients enregistrés dans la base}
+\lstinputlisting[firstline=1,lastline=2]{03_vente_requetes.sql}
+
+\qtitle{2. Somme des chiffres d'affaires (\texttt{CA}) de l'ensemble des clients}
+\lstinputlisting[firstline=4,lastline=5]{03_vente_requetes.sql}
+
+\qtitle{3. Moyenne des prix unitaires (\texttt{pu}) arrondie à 2 décimales}
+\lstinputlisting[firstline=7,lastline=8]{03_vente_requetes.sql}
+
+\qtitle{4. Quantité minimale et maximale des produits en stock (\texttt{qtes})}
+\lstinputlisting[firstline=10,lastline=11]{03_vente_requetes.sql}
+
+\qtitle{5. Date de la toute dernière commande du client N° 1250}
+\lstinputlisting[firstline=13,lastline=15]{03_vente_requetes.sql}
+
+\qtitle{6. Nombre de clients distincts ayant passé au moins une commande}
+\lstinputlisting[firstline=17,lastline=18]{03_vente_requetes.sql}
+
+\subsubsection*{Section B : Regroupements (\texttt{GROUP BY})}
+
+\qtitle{1. Somme des quantités commandées par produit (\texttt{codp})}
+\lstinputlisting[firstline=20,lastline=22]{03_vente_requetes.sql}
+
+\qtitle{2. Nombre de commandes par article (\texttt{codp})}
+\lstinputlisting[firstline=24,lastline=26]{03_vente_requetes.sql}
+
+\qtitle{3. Numéros de commandes regroupés par client et triés par date décroissante}
+\lstinputlisting[firstline=28,lastline=31]{03_vente_requetes.sql}
+
+\qtitle{4. Somme totale des factures pour chaque client}
+\lstinputlisting[firstline=33,lastline=35]{03_vente_requetes.sql}
+
+\qtitle{5. Nombre de produits différents contenus dans chaque commande}
+\lstinputlisting[firstline=37,lastline=39]{03_vente_requetes.sql}
+
+\subsubsection*{Section C : Filtrage de Groupes (\texttt{HAVING}) et Sous-requêtes}
+
+\qtitle{1. Codes des produits commandés plus de 10 fois}
+\lstinputlisting[firstline=41,lastline=44]{03_vente_requetes.sql}
+
+\qtitle{2. Codes des produits dont la moyenne des quantités commandées est supérieure à 50}
+\lstinputlisting[firstline=46,lastline=49]{03_vente_requetes.sql}
+
+\qtitle{3. Codes des clients ayant passé plus de 2 commandes}
+\lstinputlisting[firstline=51,lastline=54]{03_vente_requetes.sql}
+
+\qtitle{4. Nombre de produits dont le prix unitaire dépasse la moyenne des prix unitaires}
+\lstinputlisting[firstline=56,lastline=61]{03_vente_requetes.sql}
+
+\qtitle{5. Clients ayant des factures en 2014 dont le montant cumulé dépasse 1000 DT}
+\lstinputlisting[firstline=63,lastline=68]{03_vente_requetes.sql}
+
+\qtitle{6. Nombre de commandes du produit N° 2 dans les commandes contenant plus de 10 lignes de produits distincts}
+\lstinputlisting[firstline=70,lastline=78]{03_vente_requetes.sql}
+
+\qtitle{7. Regroupement des produits par prix unitaire décroissant (seuil $> 10$ et stock inférieur à la moyenne)}
+\lstinputlisting[firstline=80,lastline=88]{03_vente_requetes.sql}
+
+\section{Conclusion}
+Ce TP a permis de consolider la maîtrise des commandes DDL/DML sous Oracle SQL ainsi que l'exploitation avancée des fonctions de groupe, des regroupements \texttt{GROUP BY}, du filtrage conditionnel via \texttt{HAVING} et des sous-requêtes imbriquées sur deux schémas relationnels complets.
+
+\end{document}

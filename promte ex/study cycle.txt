@@ -1,0 +1,19 @@
+The study cycle
+1. Understand
+   
+   Study one chapter using your original course documents and AI tutor.
+2. Practice
+   
+   Solve exercises without looking at corrections.
+3. Correct
+   
+   Ask the AI to explain your mistakes.
+4. Memorize
+   
+   Generate flashcards and review them.
+5. Evaluate
+   
+   Take a mock exam and record your score.
+6. Improve
+   
+   Add weak topics and revisit them later.

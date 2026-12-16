@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liste de tâches</title>
+</head>
+<body>
+    <h1>List à faire</h1>
+    <ul class="task">
+        <li>Acheter du lait
+            <button class="del">Supprimer</button>
+        </li>
+        <li>Faire du jogging
+            <button class="del">Supprimer</button>
+        </li>
+        <li>Appeler le médecinss
+            <button class="del">Supprimer</button>
+        </li>
+    </ul>
+
+<h1>
+  This is normal text.
+  <small>This is smaller text.
+    <small>This is even smaller text.</small>
+  </small>
+</h1>
+<hr>
+<h2>This is smaller text.</h2>
+
+
+    <style>
+        h1 {
+            color: #333;}
+        .task {
+            list-style-type: none;
+            padding: 0;
+            width: 300px;}
+        .task li {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;        }
+        .del {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;}
+        .del:hover {
+            background-color: #cc0000;}
+    </style>
+</body>
+</html>

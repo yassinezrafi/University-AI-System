@@ -1,0 +1,5 @@
+I want to study Java from my University-AI workspace.
+
+Find the Java course materials and identify the first chapter.
+
+Teach me step by step using my course documents. Assume I am a beginner. Explain every important concept with examples. Do not skip information from the course.

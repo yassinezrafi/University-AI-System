@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University-AI Study Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark" aria-hidden="true">U</div>
+      <div>
+        <h1>University-AI Study System</h1>
+        <p class="subtitle">Local-first academic tracker &bull; Cloud AI Tutor Workspace</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <span id="syncStatus" class="status-pill" title="Data source status">Loading...</span>
+      <label class="btn btn-secondary" for="importJsonInput">Open Dashboard.json</label>
+      <input id="importJsonInput" type="file" accept=".json,application/json" hidden>
+      <button id="saveFileBtn" class="btn btn-primary" type="button">Save to JSON</button>
+      <button id="resetLocalBtn" class="btn btn-ghost" type="button" title="Discard unsaved browser edits and reload file data">Reload</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Study Overview">
+      <article class="kpi-card">
+        <span class="kpi-label">Courses Indexed</span>
+        <strong id="kpiCourses" class="kpi-value">0</strong>
+        <span id="kpiFiles" class="kpi-meta">0 study files</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Chapter Progress</span>
+        <strong id="kpiChapters" class="kpi-value">0%</strong>
+        <span id="kpiChaptersDetail" class="kpi-meta">0 / 0 completed</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Active Weak Topics</span>
+        <strong id="kpiWeak" class="kpi-value">0</strong>
+        <span class="kpi-meta">From real graded attempts</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Quiz / Mock Average</span>
+        <strong id="kpiQuizAvg" class="kpi-value">&mdash;</strong>
+        <span id="kpiQuizCount" class="kpi-meta">0 graded attempts</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Upcoming Exams</span>
+        <strong id="kpiExams" class="kpi-value">0</strong>
+        <span id="kpiNextExam" class="kpi-meta">None scheduled</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Total Study Time</span>
+        <strong id="kpiTotalStudy" class="kpi-value">0m</strong>
+        <span id="kpiStudyDetail" class="kpi-meta">Today: 0m &bull; Rest: 0m</span>
+      </article>
+    </section>
+
+    <section class="quick-links-bar" aria-label="Quick Links">
+      <span class="ql-title">Quick Workspace Links:</span>
+      <a href="../Progress/Weak-Topics.md">Weak-Topics.md</a>
+      <a href="../Progress/Exam-Calendar.md">Exam-Calendar.md</a>
+      <a href="../Progress/Study-History.md">Study-History.md</a>
+      <a href="../Study-Output/Summaries/">Summaries</a>
+      <a href="../Study-Output/Exercises/">Exercises</a>
+      <a href="../Study-Output/Corrections/">Corrections</a>
+      <a href="../Study-Output/Mock-Exams/">Mock Exams</a>
+      <a href="../Study-Output/Flashcards/">Flashcards</a>
+      <a href="../Study-Output/Diagrams/">Diagrams</a>
+      <a href="../Templates/">Templates</a>
+    </section>
+
+    <section class="panel timer-studio" id="timerStudio" aria-label="Study and Rest Timer">
+      <div class="section-header">
+        <div>
+          <h2>Study &amp; Rest Timer</h2>
+          <p class="subtitle">Track real study minutes per chapter, class, and overall total &mdash; with timed breaks</p>
+        </div>
+        <div class="timer-badges">
+          <span id="timerPhaseBadge" class="status-pill">Ready</span>
+          <span id="todayRoundsBadge" class="status-pill">0 focus blocks today</span>
+        </div>
+      </div>
+
+      <div class="timer-grid">
+        <div class="timer-clock-box">
+          <div class="timer-mode-switch" role="group" aria-label="Timer Mode">
+            <button id="modeCountdownBtn" class="btn btn-sm btn-primary" type="button">Countdown (min)</button>
+            <button id="modeStopwatchBtn" class="btn btn-sm btn-ghost" type="button">Stopwatch (open)</button>
+          </div>
+          <div id="timerClockDisplay" class="timer-clock">25:00</div>
+          <div id="timerTargetLabel" class="timer-target">Select a class &amp; chapter to begin</div>
+          <div class="progress-track timer-track" aria-label="Timer progress">
+            <div id="timerProgressBar" class="progress-fill" style="width: 0%"></div>
+          </div>
+
+          <div class="timer-live-totals">
+            <div class="mini-stat">
+              <span class="mini-label">Chapter</span>
+              <strong id="liveChapterTime">0m 00s</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">Class</span>
+              <strong id="liveCourseTime">0m 00s</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">Total</span>
+              <strong id="liveTotalTime">0m 00s</strong>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button id="timerStartBtn" class="btn btn-primary" type="button">Start Study</button>
+            <button id="timerPauseBtn" class="btn btn-secondary" type="button" disabled>Pause</button>
+            <button id="timerRestBtn" class="btn btn-secondary" type="button">Start Rest</button>
+            <button id="timerFinishBtn" class="btn btn-secondary" type="button" disabled>Finish &amp; Log</button>
+            <button id="timerResetBtn" class="btn btn-ghost" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="timer-config-box">
+          <div class="field-group">
+            <label for="timerCourse">Class / Course</label>
+            <select id="timerCourse"></select>
+          </div>
+          <div class="field-group">
+            <label for="timerChapter">Chapter / Material</label>
+            <select id="timerChapter"></select>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label for="timerActivity">Activity</label>
+              <select id="timerActivity">
+                <option value="Lecture / Notes">Lecture / Notes</option>
+                <option value="Exercises / TD">Exercises / TD</option>
+                <option value="Coding / TP">Coding / TP</option>
+                <option value="Mock Exam Prep">Mock Exam Prep</option>
+                <option value="Anki / Active Recall">Anki / Active Recall</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="sessionRecallNote">Quick Recall Note (optional)</label>
+              <input id="sessionRecallNote" type="text" placeholder="1 takeaway or shaky point to revisit">
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="studyMinutes">Study (min)</label>
+              <div class="preset-row">
+                <input id="studyMinutes" type="number" min="1" max="240" value="25">
+                <button class="btn btn-sm btn-ghost preset-study" type="button" data-mins="25">25m</button>
+                <button class="btn btn-sm btn-ghost preset-study" type="button" data-mins="45">45m</button>
+                <button class="btn btn-sm btn-ghost preset-study" type="button" data-mins="60">60m</button>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="restMinutes">Rest Between Studies (min)</label>
+              <div class="preset-row">
+                <input id="restMinutes" type="number" min="1" max="60" value="5">
+                <button class="btn btn-sm btn-ghost preset-rest" type="button" data-mins="5">5m</button>
+                <button class="btn btn-sm btn-ghost preset-rest" type="button" data-mins="10">10m</button>
+                <button class="btn btn-sm btn-ghost preset-rest" type="button" data-mins="15">15m</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="timer-options-row">
+            <label class="checkbox-label">
+              <input id="autoRestCheck" type="checkbox" checked>
+              Auto-start rest after study block
+            </label>
+            <label class="checkbox-label">
+              <input id="soundAlertCheck" type="checkbox" checked>
+              Chime alert
+            </label>
+          </div>
+
+          <div class="daily-goal-box">
+            <div class="daily-goal-top">
+              <span id="dailyGoalText">Today: 0m / 120m goal (0%)</span>
+              <label class="goal-input-wrap">
+                Goal (min):
+                <input id="dailyGoalInput" type="number" min="10" max="720" value="120">
+              </label>
+            </div>
+            <div class="progress-track">
+              <div id="dailyGoalBar" class="progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <h2>Courses &amp; Chapter Progress</h2>
+        <div class="controls">
+          <input id="courseSearch" type="search" placeholder="Filter courses or chapters..." aria-label="Filter courses">
+        </div>
+      </div>
+      <div id="coursesGrid" class="courses-grid"></div>
+    </section>
+
+    <div class="two-col">
+      <section class="panel">
+        <div class="section-header">
+          <h2>Weak Topics &amp; Traps</h2>
+          <button id="toggleWeakFormBtn" class="btn btn-sm btn-secondary" type="button">+ Log Weak Topic</button>
+        </div>
+        <form id="weakForm" class="inline-form hidden">
+          <select id="weakCourse" required></select>
+          <input id="weakTopic" type="text" placeholder="Topic (e.g., Dijkstra negative weights)" required>
+          <select id="weakCategory">
+            <option value="Conceptual Gap">Conceptual Gap</option>
+            <option value="Strategic / Method Choice">Strategic / Method Choice</option>
+            <option value="Setup / Representation">Setup / Representation</option>
+            <option value="Execution Slip + Missing Check">Execution Slip + Missing Check</option>
+            <option value="Exam-Craft">Exam-Craft</option>
+          </select>
+          <input id="weakRule" type="text" placeholder="Prevention rule / 10-sec check" required>
+          <button class="btn btn-sm btn-primary" type="submit">Add</button>
+        </form>
+        <div id="weakList" class="stack-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-header">
+          <h2>Upcoming Exams</h2>
+          <button id="toggleExamFormBtn" class="btn btn-sm btn-secondary" type="button">+ Schedule Exam</button>
+        </div>
+        <form id="examForm" class="inline-form hidden">
+          <select id="examCourse" required></select>
+          <input id="examDate" type="date" required>
+          <input id="examType" type="text" placeholder="Type (Midterm / Final / Quiz)" required>
+          <input id="examScope" type="text" placeholder="Scope (e.g., Chapters 1-4)" required>
+          <input id="examDuration" type="text" placeholder="Duration (e.g., 90 min)" required>
+          <button class="btn btn-sm btn-primary" type="submit">Add</button>
+        </form>
+        <div id="examList" class="stack-list"></div>
+      </section>
+    </div>
+
+    <div class="two-col">
+      <section class="panel">
+        <div class="section-header">
+          <h2>Recent Study Sessions</h2>
+          <button id="toggleSessionFormBtn" class="btn btn-sm btn-secondary" type="button">+ Log Session</button>
+        </div>
+        <form id="sessionForm" class="inline-form hidden">
+          <select id="sessionCourse" required></select>
+          <input id="sessionMode" type="text" placeholder="Skill / Mode (e.g., deep-tutor)" required>
+          <input id="sessionTopic" type="text" placeholder="Topic studied" required>
+          <input id="sessionOutcome" type="text" placeholder="Outcome / next step" required>
+          <button class="btn btn-sm btn-primary" type="submit">Add</button>
+        </form>
+        <div id="sessionList" class="stack-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-header">
+          <h2>Quiz &amp; Mock Exam Results</h2>
+        </div>
+        <div id="quizList" class="stack-list"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="section-header">
+        <h2>Study Time Breakdown by Class</h2>
+        <span id="timeBreakdownSummary" class="subtitle">Real accumulated study time across your courses</span>
+      </div>
+      <div id="timeBreakdownList" class="breakdown-list"></div>
+    </section>
+  </main>
+
+  <dialog id="courseModal" class="modal">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <div>
+          <h3 id="modalCourseTitle">Course</h3>
+          <p id="modalCourseMeta" class="subtitle"></p>
+        </div>
+        <button id="closeModalBtn" class="btn btn-ghost" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div id="modalQuickLinks" class="modal-links"></div>
+      <div id="modalChapters" class="chapter-list"></div>
+    </div>
+  </dialog>
+
+  <script src="dashboard-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

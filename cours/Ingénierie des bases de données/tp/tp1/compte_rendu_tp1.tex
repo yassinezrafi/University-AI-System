@@ -1,0 +1,319 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.1cm,headheight=20pt,headsep=18pt,footskip=24pt]{geometry}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{array}
+
+\renewcommand{\contentsname}{Table des matières}
+\renewcommand{\tablename}{Tableau}
+\renewcommand{\figurename}{Figure}
+
+\definecolor{primary}{RGB}{15, 45, 95}
+\definecolor{accent}{RGB}{37, 99, 235}
+\definecolor{tealaccent}{RGB}{13, 148, 136}
+\definecolor{tealbg}{RGB}{240, 253, 250}
+\definecolor{notebg}{RGB}{239, 246, 255}
+\definecolor{sqlkw}{RGB}{0, 70, 150}
+\definecolor{sqlstr}{RGB}{163, 21, 21}
+\definecolor{sqlcmt}{RGB}{75, 115, 85}
+\definecolor{sqlbg}{RGB}{248, 250, 252}
+\definecolor{bordergray}{RGB}{203, 213, 225}
+\definecolor{mutedtext}{RGB}{71, 85, 105}
+
+\makeatletter
+\def\ps@reportstyle{%
+  \def\@oddhead{\vbox to \headheight{\vfill\hbox to \textwidth{\small\sffamily\color{mutedtext}Compte Rendu -- TP N°1 : L'ordre SELECT\hfill Mohamed Yassine Zrafi \,|\, ATD4TP8}\vspace{4pt}\color{bordergray}\hrule height 0.6pt}}%
+  \def\@oddfoot{\vbox to \footskip{\color{bordergray}\hrule height 0.6pt\vspace{5pt}\hbox to \textwidth{\small\sffamily\color{mutedtext}SGBD -- 2\textsuperscript{ème} année\hfill Page \thepage}\vfill}}%
+  \let\@evenhead\@oddhead
+  \let\@evenfoot\@oddfoot
+}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.2ex \@plus -1ex \@minus -.2ex}%
+  {1.6ex \@plus .2ex}%
+  {\normalfont\Large\sffamily\bfseries\color{primary}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.4ex \@plus -0.8ex \@minus -.2ex}%
+  {1.0ex \@plus .2ex}%
+  {\normalfont\large\sffamily\bfseries\color{accent}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-1.8ex \@plus -0.5ex \@minus -.2ex}%
+  {0.6ex \@plus .2ex}%
+  {\normalfont\normalsize\sffamily\bfseries\color{primary}}}
+\makeatother
+
+\lstdefinelanguage{OracleSQL}{
+    morekeywords={
+        CREATE, TABLE, ALTER, ADD, MODIFY, CONSTRAINT, PRIMARY, KEY, REFERENCES,
+        CHECK, NOT, NULL, IN, BETWEEN, AND, OR, SELECT, FROM, WHERE, ORDER, BY,
+        ASC, DESC, LIKE, JOIN, LEFT, ON, GROUP, COUNT, DISTINCT, EXTRACT, YEAR,
+        UPPER, INSERT, INTO, VALUES, TO_DATE, COMMIT, NUMBER, VARCHAR2, DATE
+    },
+    sensitive=false,
+    morestring=[b]',
+    morecomment=[l]--
+}
+
+\lstset{
+    language=OracleSQL,
+    backgroundcolor=\color{sqlbg},
+    frame=single,
+    framerule=0.6pt,
+    rulecolor=\color{bordergray},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{sqlkw}\bfseries,
+    stringstyle=\color{sqlstr},
+    commentstyle=\color{sqlcmt}\itshape,
+    numbers=left,
+    numberstyle=\tiny\sffamily\color{mutedtext},
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    tabsize=4,
+    xleftmargin=14pt,
+    xrightmargin=4pt,
+    framexleftmargin=10pt,
+    aboveskip=6pt,
+    belowskip=6pt,
+    literate=
+      {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {ë}{{\"e}}1
+      {à}{{\`a}}1 {â}{{\^a}}1 {ç}{{\c{c}}}1
+      {î}{{\^i}}1 {ï}{{\"i}}1 {ô}{{\^o}}1 {ù}{{\`u}}1 {û}{{\^u}}1
+      {É}{{\'E}}1 {È}{{\`E}}1 {Ê}{{\^E}}1 {À}{{\`A}}1
+}
+
+\newcommand{\qtitle}[1]{%
+    \vspace{7pt}\noindent%
+    \textcolor{accent}{\rule[-2pt]{3pt}{11pt}}\hspace{6pt}%
+    {\sffamily\bfseries\color{primary}#1}\par\nobreak\vspace{2pt}%
+}
+
+\newcommand{\resultbox}[1]{%
+    \begin{tcolorbox}[
+        colback=tealbg, colframe=tealaccent,
+        leftrule=3pt, rightrule=0.4pt, toprule=0.4pt, bottomrule=0.4pt,
+        arc=2pt, left=8pt, right=8pt, top=5pt, bottom=5pt,
+        before skip=2pt, after skip=8pt
+    ]
+    \small\textbf{\sffamily\color{tealaccent}Résultat attendu :} #1
+    \end{tcolorbox}%
+}
+
+\newcommand{\notebox}[2]{%
+    \begin{tcolorbox}[
+        colback=notebg, colframe=accent,
+        leftrule=3pt, rightrule=0.4pt, toprule=0.4pt, bottomrule=0.4pt,
+        arc=2pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+        before skip=4pt, after skip=6pt
+    ]
+    \small\textbf{\sffamily\color{primary}#1 :} #2
+    \end{tcolorbox}%
+}
+
+\pagestyle{reportstyle}
+\def\arraystretch{1.35}
+
+\begin{document}
+
+\begin{titlepage}
+    \begin{tikzpicture}[remember picture,overlay]
+        \fill[primary] (current page.north west) rectangle ([yshift=-5.1cm]current page.north east);
+        \fill[accent] ([yshift=-5.1cm]current page.north west) rectangle ([yshift=-5.32cm]current page.north east);
+        \fill[primary] ([yshift=1.4cm]current page.south west) rectangle (current page.south east);
+        \node[anchor=center, text=white, font=\sffamily\large] at ([yshift=0.7cm]current page.south) {Année universitaire 2025--2026};
+    \end{tikzpicture}
+
+    \vspace*{-0.3cm}
+    \begin{center}
+        {\color{white}\Large\sffamily\bfseries COMPTE RENDU DE TRAVAUX PRATIQUES\par}
+        \vspace{0.3cm}
+        {\color{white}\large\sffamily Matière : Systèmes de Gestion de Bases de Données (SGBD)\par}
+        \vspace{0.15cm}
+        {\color{white!80!accent}\normalsize\sffamily Classe : 2\textsuperscript{ème} année \quad|\quad Groupe : ATD4TP8\par}
+    \end{center}
+
+    \vspace{3.8cm}
+
+    \begin{center}
+        \begin{tcolorbox}[
+            width=4.2cm, halign=center,
+            colback=accent, colframe=accent, arc=8pt,
+            top=4pt, bottom=4pt
+        ]
+            {\color{white}\sffamily\bfseries\large TP N° 1}
+        \end{tcolorbox}
+        \vspace{0.4cm}
+        {\Huge\sffamily\bfseries\color{primary} L'ordre SELECT\par}
+        \vspace{0.35cm}
+        {\large\sffamily\color{mutedtext} Gestion des consultations des patients pour un médecin\par}
+    \end{center}
+
+    \vspace{1.8cm}
+
+    \begin{tcolorbox}[
+        colback=sqlbg, colframe=accent,
+        leftrule=4pt, rightrule=0.6pt, toprule=0.6pt, bottomrule=0.6pt,
+        arc=3pt, left=14pt, right=14pt, top=12pt, bottom=12pt
+    ]
+        \begin{tabular}{@{}>{\sffamily\bfseries\color{primary}}r@{\hspace{14pt}}p{9.8cm}@{}}
+            Réalisé par : & \textbf{Mohamed Yassine Zrafi} \\
+            Groupe : & \textbf{ATD4TP8} \\
+            Encadré par : & Dr. Emna HKIRI / Amani Daldoul \\
+            Fichiers SQL : & 21 scripts individuels (\texttt{01\_create\_tables.sql} à \texttt{21\_jointure\_i\_diabetiques\_ordre\_nom.sql}) \\
+            Environnement : & Oracle SQL / SQL Developer \\
+        \end{tabular}
+    \end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introduction et objectifs}
+Ce compte rendu présente la réalisation du \textbf{TP N°1 : L'ordre SELECT}, portant sur la conception, la manipulation et l'interrogation d'une base de données relationnelle destinée à la gestion des consultations médicales d'un médecin sous Oracle SQL.
+
+\begin{tcolorbox}[
+    colback=sqlbg, colframe=primary,
+    leftrule=3pt, rightrule=0.6pt, toprule=0.6pt, bottomrule=0.6pt,
+    arc=3pt, left=10pt, right=10pt, top=8pt, bottom=8pt,
+    title={\sffamily\bfseries Objectifs pédagogiques},
+    coltitle=white, colbacktitle=primary
+]
+\begin{itemize}
+    \item Créer les tables relationnelles avec leurs clés primaires et étrangères (LDD).
+    \item Modifier la structure d'une table et ajouter des contraintes d'intégrité.
+    \item Insérer un jeu de données cohérent dans l'ensemble des tables (LMD).
+    \item Formuler des requêtes \texttt{SELECT} simples (filtrage, motifs \texttt{LIKE}, tri) et des requêtes multi-tables avec jointures et agrégations.
+\end{itemize}
+\end{tcolorbox}
+
+\section{Présentation du schéma de la base de données}
+La base de données est composée de quatre tables principales :
+
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|>{\ttfamily}l|>{\ttfamily}p{4.1cm}|>{\ttfamily}p{4.3cm}|p{4.3cm}|}
+        \noalign{\hrule height 1.2pt}
+        \normalfont\sffamily\bfseries\textcolor{primary}{Table} &
+        \normalfont\sffamily\bfseries\textcolor{primary}{Clé primaire} &
+        \normalfont\sffamily\bfseries\textcolor{primary}{Clés étrangères} &
+        \sffamily\bfseries\textcolor{primary}{Rôle} \\
+        \noalign{\hrule height 1.0pt}
+        PATIENT & MAT\_PAT & \normalfont -- & Informations des patients \\
+        \hline
+        MALADIE & CODE\_MAL & \normalfont -- & Liste des maladies répertoriées \\
+        \hline
+        CONSULTATION & NUM\_CONS & MAT\_PAT $\rightarrow$ PATIENT & Historique des consultations \\
+        \hline
+        SUIVI & (MAT\_PAT, CODE\_MAL) & MAT\_PAT, CODE\_MAL & Association patient--maladie \\
+        \noalign{\hrule height 1.2pt}
+    \end{tabular}
+    \caption{Structure générale de la base de données}
+\end{table}
+
+\section{Partie 1 : Création, contraintes et saisie des données}
+
+\subsection{Question 1 : Création des tables}
+Création des tables \texttt{PATIENT}, \texttt{MALADIE}, \texttt{CONSULTATION} et \texttt{SUIVI} avec leurs clés primaires et étrangères.
+
+\notebox{Remarque technique}{Dans l'énoncé du TP, les colonnes \texttt{POIDS\_PAT} et \texttt{TAILLE\_PAT} sont affichées avec \texttt{NUMBER(3,2)}, ce qui limiterait les valeurs à $9{,}99$ et provoquerait une erreur Oracle \texttt{ORA-01438} lors de l'insertion de valeurs telles que $60$ ou $160$. Elles ont donc été définies en \texttt{NUMBER(5,2)}.}
+
+\lstinputlisting{01_create_tables.sql}
+
+\subsection{Question 2 : Ajout de la colonne \texttt{ADRESSE}}
+Ajout du champ \texttt{ADRESSE} de type \texttt{VARCHAR2(30)} à la table \texttt{PATIENT}.
+
+\lstinputlisting{02_alter_patient_adresse.sql}
+
+\subsection{Question 3 : Ajout des contraintes d'intégrité}
+Ajout des contraintes de domaine et de non-nullité sur \texttt{PATIENT} et \texttt{CONSULTATION}, suivi de la consultation du dictionnaire de données \texttt{USER\_CONSTRAINTS}.
+
+\lstinputlisting{03_add_constraints.sql}
+
+\subsection{Question 4 : Saisie des données}
+Insertion des enregistrements fournis dans les tables \texttt{PATIENT} (7 patients), \texttt{MALADIE} (4 maladies), \texttt{CONSULTATION} (4 consultations) et \texttt{SUIVI} (4 lignes), suivie d'un \texttt{COMMIT}.
+
+\lstinputlisting{04_insert_data.sql}
+
+\section{Partie 2 : Requêtes \texttt{SELECT} simples}
+
+\qtitle{a. Afficher les noms des patients}
+\lstinputlisting{05_select_a_noms_patients.sql}
+\resultbox{les 7 noms (\texttt{ABDI}, \texttt{BEN KHALED}, \texttt{BEN SLIMANE}, \texttt{GHARBI}, \texttt{MELKI}, \texttt{SELMI}, \texttt{TOUNSI}).}
+
+\qtitle{b. Afficher la liste des patients qui ont comme groupe sanguin \texttt{A+}}
+\lstinputlisting{06_select_b_groupe_sanguin_A_plus.sql}
+\resultbox{3 patients (\texttt{1201 ABDI SAMI}, \texttt{1205 MELKI RAOUDHA}, \texttt{1207 TOUNSI MOHAMED}).}
+
+\qtitle{c. Afficher les femmes qui ont un groupe sanguin \texttt{O+} ou \texttt{O-} et dont le poids ne dépasse pas 70 kg}
+\lstinputlisting{07_select_c_femmes_O_poids_max_70.sql}
+\resultbox{aucune ligne (les patientes \texttt{1202} et \texttt{1205} ont respectivement les groupes \texttt{B+} et \texttt{A+}).}
+
+\qtitle{d. Afficher les patients ayant une taille supérieure à 1,6 m et un poids supérieur à 62 kg}
+La taille étant enregistrée en centimètres dans la table, 1,6~m correspond à 160~cm.
+\lstinputlisting{08_select_d_taille_poids.sql}
+\resultbox{3 patients (\texttt{1203 BEN SLIMANE}, \texttt{1204 GHARBI}, \texttt{1207 TOUNSI}).}
+
+\qtitle{e. Afficher les noms des patients nés entre 1975 et 1985}
+\lstinputlisting{09_select_e_nes_1975_1985.sql}
+\resultbox{\texttt{BEN KHALED} (1980), \texttt{BEN SLIMANE} (1980), \texttt{GHARBI} (1975).}
+
+\qtitle{f. Afficher la liste des patients dont les noms contiennent « S »}
+\lstinputlisting{10_select_f_noms_contiennent_S.sql}
+\resultbox{\texttt{BEN SLIMANE}, \texttt{SELMI}, \texttt{TOUNSI}.}
+
+\qtitle{g. Afficher la liste des patients dont le 2\textsuperscript{ème} caractère du nom est « E »}
+\lstinputlisting{11_select_g_noms_2eme_char_E.sql}
+\resultbox{\texttt{BEN KHALED}, \texttt{BEN SLIMANE}, \texttt{MELKI}, \texttt{SELMI}.}
+
+\qtitle{h. Afficher la liste des patients dont les prénoms ne commencent ni par « S » ni par « A »}
+\lstinputlisting{12_select_h_prenoms_ni_S_ni_A.sql}
+\resultbox{\texttt{ISSAM} (1204), \texttt{RAOUDHA} (1205), \texttt{MOHAMED} (1207).}
+
+\qtitle{i. Ordonner les patients en fonction de leurs poids}
+\lstinputlisting{13_select_i_ordonner_poids.sql}
+\resultbox{les 7 patients triés par \texttt{POIDS\_PAT} croissant (de 50 à 88~kg).}
+
+\qtitle{j. Afficher les patients dont le poids est égal à la taille}
+\lstinputlisting{14_select_j_poids_egal_taille.sql}
+\resultbox{aucune ligne dans le jeu d'essai actuel.}
+
+\qtitle{k. Afficher la liste des consultations faites à domicile}
+\lstinputlisting{15_select_k_consultations_domicile.sql}
+\resultbox{consultation \texttt{NUM\_CONS = 3} (patient \texttt{1202}, le \texttt{04/12/2004}).}
+
+\section{Partie 3 : Requêtes avec jointures}
+
+\qtitle{d. Afficher le nom, prénom, sexe et la désignation de la maladie des patients}
+\lstinputlisting{16_jointure_d_maladies_patients.sql}
+\resultbox{4 lignes correspondant aux associations enregistrées dans \texttt{SUIVI}.}
+
+\qtitle{e. Afficher le nom, prénom des patients et leurs consultations (uniquement ceux nés en 1980)}
+\lstinputlisting{17_jointure_e_consultations_nes_1980.sql}
+\resultbox{\texttt{BEN KHALED AHLEM} (consultation 3) et \texttt{BEN SLIMANE ABDELKRIM} (consultations 1 et 2).}
+
+\qtitle{f. Afficher les consultations avec les noms des patients}
+\lstinputlisting{18_jointure_f_consultations_noms_patients.sql}
+\resultbox{les 4 consultations accompagnées du nom et du prénom du patient associé.}
+
+\qtitle{g. Afficher le nombre de patients asthmatiques ayant subi une consultation à domicile}
+\lstinputlisting{19_jointure_g_nb_asthmatiques_domicile.sql}
+\resultbox{$1$ (patiente \texttt{1202 BEN KHALED AHLEM}).}
+
+\qtitle{h. Afficher le nombre de consultations normales pour chaque patient}
+L'utilisation d'une jointure externe gauche (\texttt{LEFT JOIN}) permet d'inclure tous les patients, y compris ceux ayant $0$ consultation normale.
+\lstinputlisting{20_jointure_h_nb_consultations_normales.sql}
+\resultbox{$1$ pour les patients \texttt{1201} et \texttt{1203}, et $0$ pour les 5 autres patients.}
+
+\qtitle{i. Afficher le nom et prénom des diabétiques triés par ordre alphabétique croissant suivant leurs noms}
+\lstinputlisting{21_jointure_i_diabetiques_ordre_nom.sql}
+\resultbox{\texttt{ABDI SAMI}.}
+
+\section{Conclusion}
+Ce premier TP a permis de mettre en pratique les commandes fondamentales du langage SQL sous Oracle : la définition des schémas relationnels (\texttt{CREATE TABLE}, \texttt{ALTER TABLE}), l'application de contraintes d'intégrité, l'insertion de données ainsi que l'écriture de requêtes d'extraction simples et multi-tables à l'aide de jointures internes, externes et de fonctions d'agrégation.
+
+\end{document}

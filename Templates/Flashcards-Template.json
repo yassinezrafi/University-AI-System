@@ -1,0 +1,13 @@
+{
+  "deck": "University::<CourseName>",
+  "source": "cours/<course>/<file>",
+  "created_at": "YYYY-MM-DD",
+  "cards": [
+    {
+      "id": "unique-slug-001",
+      "front": "Atomic question (one clear concept or edge case)",
+      "back": "Concise, exam-grade answer with precondition or complexity if applicable",
+      "tags": ["course-slug", "chapter-slug"]
+    }
+  ]
+}

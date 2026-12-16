@@ -1,0 +1,29 @@
+body {
+    padding: 30px;
+    text-align: center;
+}
+
+.lien-liste {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.lien-liste li {
+    display: inline;
+    margin-right: 20px;
+}
+
+.lien-item {
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    padding: 5px 10px;
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+.lien-item:hover {
+    color: #ffffff;
+    background-color: #4CAF50;
+    border-radius: 4px;
+}

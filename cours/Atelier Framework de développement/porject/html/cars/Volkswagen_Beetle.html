@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volkswagen Beetle — CarSpot</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <link rel="stylesheet" href="../../css/car-page.css">
+</head>
+
+<body>
+    <div class="container py-4">
+        <div class="mb-3">
+            <a href="../index.html" class="btn btn-outline-secondary btn-sm">&larr; Back to Gallery</a>
+        </div>
+
+        <header class="mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
+                <div>
+                    <span class="badge bg-dark mb-2">1938</span>
+                    <h1 class="display-5 fw-bold mb-1">Volkswagen Beetle &mdash; The Little Car That Conquered the World</h1>
+                    <p class="lead text-muted mb-0">A simple design that became a worldwide symbol.</p>
+                </div>
+                <button id="favoriteBtn" type="button" class="btn btn-outline-danger btn-lg" data-car-id="volkswagen-beetle">
+                    &#9825; Add to Favorites
+                </button>
+            </div>
+        </header>
+
+        <div id="carSlider" class="carousel slide mb-5 car-slider" data-bs-ride="carousel" data-bs-interval="2000">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carSlider" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carSlider" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carSlider" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                <button type="button" data-bs-target="#carSlider" data-bs-slide-to="3" aria-label="Slide 4"></button>
+                <button type="button" data-bs-target="#carSlider" data-bs-slide-to="4" aria-label="Slide 5"></button>
+                <button type="button" data-bs-target="#carSlider" data-bs-slide-to="5" aria-label="Slide 6"></button>
+                <button type="button" data-bs-target="#carSlider" data-bs-slide-to="6" aria-label="Slide 7"></button>
+            </div>
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="../../img/Volkswagen_Beetle/1.jpg" class="d-block w-100 car-slider-img" alt="Volkswagen Beetle - 1">
+                </div>
+                <div class="carousel-item">
+                    <img src="../../img/Volkswagen_Beetle/2.jpg" class="d-block w-100 car-slider-img" alt="Volkswagen Beetle - 2">
+                </div>
+                <div class="carousel-item">
+                    <img src="../../img/Volkswagen_Beetle/3.jpg" class="d-block w-100 car-slider-img" alt="Volkswagen Beetle - 3">
+                </div>
+                <div class="carousel-item">
+                    <img src="../../img/Volkswagen_Beetle/4.jpg" class="d-block w-100 car-slider-img" alt="Volkswagen Beetle - 4">
+                </div>
+                <div class="carousel-item">
+                    <img src="../../img/Volkswagen_Beetle/5.jpg" class="d-block w-100 car-slider-img" alt="Volkswagen Beetle - 5">
+                </div>
+                <div class="carousel-item">
+                    <img src="../../img/Volkswagen_Beetle/6.jpg" class="d-block w-100 car-slider-img" alt="Volkswagen Beetle - Interior 1">
+                </div>
+                <div class="carousel-item">
+                    <img src="../../img/Volkswagen_Beetle/7.jpg" class="d-block w-100 car-slider-img" alt="Volkswagen Beetle - Interior 2">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carSlider" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carSlider" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+
+        <section class="mb-5">
+            <h2 class="h3 mb-3">Car Information</h2>
+            <div class="card section-card overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-striped mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th style="width: 30%;">Detail</th>
+                                <th>Information</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>Manufacturer</th>
+                                <td>Volkswagen</td>
+                            </tr>
+                            <tr>
+                                <th>Original design period</th>
+                                <td>1930s</td>
+                            </tr>
+                            <tr>
+                                <th>Production began</th>
+                                <td>1938</td>
+                            </tr>
+                            <tr>
+                                <th>Category</th>
+                                <td>Compact car</td>
+                            </tr>
+                            <tr>
+                                <th>Engine</th>
+                                <td>Air-cooled, four-cylinder boxer</td>
+                            </tr>
+                            <tr>
+                                <th>Engine position</th>
+                                <td>Rear</td>
+                            </tr>
+                            <tr>
+                                <th>Total original Beetles produced</th>
+                                <td>More than 21 million</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <div class="card section-card">
+                <div class="card-body p-4">
+                    <h2 class="h3 mb-3">The Story</h2>
+                    <p>The Volkswagen Beetle has one of the most unusual histories in automotive history.</p>
+                    <p>Its origins go back to Germany in the 1930s, when the idea of producing an affordable car for ordinary people became a major industrial project. Ferdinand Porsche was involved in developing the car, which was intended to be practical, economical, and capable of carrying a small family.</p>
+                    <p>The car's distinctive shape was designed around simplicity and efficiency. It featured a rounded body, an air-cooled engine mounted at the rear, and rear-wheel drive.</p>
+                    <p>However, the car's early history was closely connected to the political and industrial circumstances of Nazi Germany. Although production preparations began before World War II, large-scale civilian production did not develop as originally intended.</p>
+                    <p>After the war, Volkswagen production resumed under British supervision. The Beetle gradually became a symbol of Germany's economic recovery.</p>
+                    <p>Its popularity expanded beyond Germany during the 1950s and 1960s. The Beetle was affordable, relatively simple to maintain, and easily recognizable.</p>
+                    <p>The car became particularly popular in the United States, where it stood out from the larger American cars of the period.</p>
+                    <p>By the 1960s, the Beetle had developed a strong cultural identity. It was associated with individuality, simplicity, and the counterculture movement.</p>
+                    <p>Its popularity continued for decades, and the original Beetle eventually became one of the most successful car designs in history, with more than 21 million vehicles produced.</p>
+                    <p class="text-muted small mb-0">
+                        Source:
+                        <a href="https://www.volkswagen-newsroom.com/en/the-volkswagen-beetle-a-success-story-2341/vw-beetle-through-the-years-2361" target="_blank" rel="noopener noreferrer">Volkswagen Newsroom &mdash; Beetle through the years</a>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <div class="card iconic-card">
+                <div class="card-body p-4">
+                    <h2 class="h3 mb-3">Why Is It Iconic?</h2>
+                    <p>The Beetle became famous because it was different.</p>
+                    <p>Its rounded shape, distinctive engine sound, and simple mechanical design made it instantly recognizable. Unlike many cars that changed dramatically from one generation to another, the Beetle maintained its familiar appearance for decades.</p>
+                    <p>It also became a cultural symbol. In the United States, it was associated with the 1960s counterculture, while in Germany it represented postwar economic recovery.</p>
+                    <p class="mb-0">The Beetle demonstrated that a car did not need to be powerful, expensive, or luxurious to become a worldwide success.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-4">
+            <h2 class="h3 mb-3">Did You Know?</h2>
+            <div class="row g-3">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 fact-card">
+                        <div class="card-body">
+                            <p class="card-text mb-0">The Beetle's original engine was an air-cooled, four-cylinder boxer engine.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 fact-card">
+                        <div class="card-body">
+                            <p class="card-text mb-0">The engine was mounted at the rear, unlike most modern passenger cars.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 fact-card">
+                        <div class="card-body">
+                            <p class="card-text mb-0">The original Beetle remained in production for decades, with its final production ending in 2003.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 fact-card">
+                        <div class="card-body">
+                            <p class="card-text mb-0">More than 21 million original Beetles were produced.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100 fact-card">
+                        <div class="card-body">
+                            <p class="card-text mb-0">Its design remained recognizable throughout its long production history.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-muted small mt-3 mb-0">
+                Source: <a href="https://www.volkswagen-newsroom.com/en/the-volkswagen-beetle-a-success-story-2341/vw-beetle-through-the-years-2361" target="_blank" rel="noopener noreferrer">Volkswagen Newsroom &mdash; Beetle history</a>.
+            </p>
+        </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+        crossorigin="anonymous"></script>
+    <script src="../../js/car-favorites.js"></script>
+</body>
+
+</html>

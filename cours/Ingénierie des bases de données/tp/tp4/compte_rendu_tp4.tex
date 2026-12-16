@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.8cm,headheight=20pt,headsep=14pt,footskip=20pt]{geometry}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{array}
+\usepackage{graphicx}
+
+\definecolor{primary}{RGB}{15, 45, 95}
+\definecolor{accent}{RGB}{37, 99, 235}
+\definecolor{sqlkw}{RGB}{0, 70, 150}
+\definecolor{sqlbg}{RGB}{248, 250, 252}
+\definecolor{bordergray}{RGB}{203, 213, 225}
+\definecolor{mutedtext}{RGB}{71, 85, 105}
+
+\makeatletter
+\def\ps@reportstyle{%
+  \def\@oddhead{\vbox to \headheight{\vfill\hbox to \textwidth{\small\sffamily\color{mutedtext}Compte Rendu -- TP 4 : PL/SQL -- Les curseurs\hfill Mohamed Yassine Zrafi \,|\, ATD4TP8}\vspace{4pt}\color{bordergray}\hrule height 0.6pt}}%
+  \def\@oddfoot{\vbox to \footskip{\color{bordergray}\hrule height 0.6pt\vspace{5pt}\hbox to \textwidth{\small\sffamily\color{mutedtext}Ingénierie des Bases de Données -- LGLSI2\hfill Page \thepage}\vfill}}%
+  \let\@evenhead\@oddhead
+  \let\@evenfoot\@oddfoot
+}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.2ex \@plus -0.6ex \@minus -.2ex}%
+  {1.0ex \@plus .2ex}%
+  {\normalfont\large\sffamily\bfseries\color{primary}}}
+\makeatother
+
+\lstdefinelanguage{OraclePLSQL}{
+    morekeywords={ALTER, TABLE, ADD, NUMBER, DEFAULT},
+    sensitive=false
+}
+
+\lstset{
+    language=OraclePLSQL,
+    backgroundcolor=\color{sqlbg},
+    frame=single,
+    framerule=0.6pt,
+    rulecolor=\color{bordergray},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{sqlkw}\bfseries,
+    aboveskip=4pt,
+    belowskip=6pt
+}
+
+\newcommand{\qshot}[2]{%
+    \noindent\begin{minipage}{\linewidth}
+        \textbf{\sffamily\color{accent}Question :} {\small #1}\par\vspace{4pt}
+        \begin{center}
+            \vspace{-4pt}
+            \begin{tcolorbox}[
+                colback=white, colframe=bordergray,
+                boxrule=0.6pt, arc=2pt,
+                left=4pt, right=4pt, top=4pt, bottom=4pt,
+                width=0.86\textwidth
+            ]
+                \centering
+                \includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{#2}
+            \end{tcolorbox}
+            \vspace{-4pt}
+        \end{center}
+    \end{minipage}\par\vspace{6pt}%
+}
+
+\pagestyle{reportstyle}
+
+\begin{document}
+
+\begin{titlepage}
+    \begin{tikzpicture}[remember picture,overlay]
+        \fill[primary] (current page.north west) rectangle ([yshift=-5.1cm]current page.north east);
+        \fill[accent] ([yshift=-5.1cm]current page.north west) rectangle ([yshift=-5.32cm]current page.north east);
+        \fill[primary] ([yshift=1.4cm]current page.south west) rectangle (current page.south east);
+        \node[anchor=center, text=white, font=\sffamily\large] at ([yshift=0.7cm]current page.south) {Année universitaire 2026--2027};
+    \end{tikzpicture}
+
+    \vspace*{-0.3cm}
+    \begin{center}
+        {\color{white}\Large\sffamily\bfseries COMPTE RENDU DE TRAVAUX PRATIQUES\par}
+        \vspace{0.3cm}
+        {\color{white}\large\sffamily Faculté des Sciences de Monastir -- Département d'Informatique\par}
+        \vspace{0.15cm}
+        {\color{white!80!accent}\normalsize\sffamily Ingénierie des Bases de Données \quad|\quad LGLSI2 \quad|\quad Groupe : ATD4TP8\par}
+    \end{center}
+
+    \vspace{3.4cm}
+
+    \begin{center}
+        \begin{tcolorbox}[
+            width=4.2cm, halign=center,
+            colback=accent, colframe=accent, arc=8pt,
+            top=4pt, bottom=4pt
+        ]
+            {\color{white}\sffamily\bfseries\large TP N° 4}
+        \end{tcolorbox}
+        \vspace{0.4cm}
+        {\Huge\sffamily\bfseries\color{primary} PL/SQL : Les curseurs\par}
+    \end{center}
+
+    \vspace{1.8cm}
+
+    \begin{tcolorbox}[
+        colback=sqlbg, colframe=accent,
+        leftrule=4pt, rightrule=0.6pt, toprule=0.6pt, bottomrule=0.6pt,
+        arc=3pt, left=14pt, right=14pt, top=12pt, bottom=12pt
+    ]
+        \begin{tabular}{@{}>{\sffamily\bfseries\color{primary}}r@{\hspace{14pt}}p{9.8cm}@{}}
+            Réalisé par : & \textbf{Mohamed Yassine Zrafi} \\
+            Groupe : & \textbf{ATD4TP8} \\
+            Encadré par : & Mme Emna HKIRI / Mme Amani DALDOUL \\
+            Environnement : & Oracle SQL / PL/SQL (Oracle APEX -- SQL Workshop) \\
+        \end{tabular}
+    \end{tcolorbox}
+\end{titlepage}
+
+\section*{Exercice 1 : Curseurs implicites}
+\qshot{1. Écrire un bloc anonyme PL/SQL pour afficher le nom de l'employé numéro 7839.}{1.png}
+
+\qshot{2. Écrire un bloc anonyme PL/SQL pour afficher les données du département \texttt{SALES}.}{2.png}
+
+\section*{Exercice 2 : Curseurs implicites}
+\qshot{Écrire un bloc PL/SQL qui effectue une augmentation de 200 euros du salaire des employés du département \texttt{'SALES'} et qui utilise le curseur implicite pour afficher le nombre d'employés affectés par ce changement.}{3.png}
+
+\section*{Exercice 3 : Curseurs implicites}
+\qshot{Écrire un script récupérant l'employé de clé primaire la plus élevée, et ajoutant cet employé dans la table \texttt{PERSONNE}.}{4.png}
+
+\section*{Exercice 4 : Curseurs explicites}
+\qshot{1. Écrire un bloc anonyme PL/SQL qui permet d'afficher les noms des employés dont le salaire est supérieur à 2000 dans le département numéro 30.}{5.png}
+
+\section*{Exercice 5}
+\noindent\textbf{\sffamily\color{accent}Question :} {\small 1. Étendre la table \texttt{DEP} par une nouvelle colonne \texttt{NBEMP NUMBER(2)} représentant le nombre d'employés (\texttt{0} par défaut).}\par\vspace{2pt}
+\begin{lstlisting}
+ALTER TABLE DEP ADD (NBEMP NUMBER(2) DEFAULT 0);
+\end{lstlisting}
+
+\qshot{2. Écrire un bloc qui met à jour cette colonne pour tous les départements.}{6.png}
+
+\section*{Exercice 6}
+\qshot{Éditer la liste des employés de chaque département (départements triés par ordre croissant de \texttt{deptno}, employés triés par ordre croissant de \texttt{empno}) et afficher le nombre d'employés de chaque département.}{7.png}
+
+\section*{Exercice 7}
+\qshot{Écrire un programme PL/SQL qui calcule la moyenne des salaires des pilotes de la table \texttt{PILOTE} dont l'âge est entre 30 et 40 ans.}{8.png}
+
+\section*{Exercice 8}
+\qshot{Utiliser une boucle dans laquelle on place une requête pour recopier les couples \texttt{nom}, \texttt{prenom}, \texttt{ville} et \texttt{daten} de la table \texttt{CLIENT} dans la table \texttt{PERSONNE}.}{9.png}
+
+\end{document}

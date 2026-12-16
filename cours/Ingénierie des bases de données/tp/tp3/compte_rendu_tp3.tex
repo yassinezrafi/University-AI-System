@@ -1,0 +1,340 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.1cm,headheight=20pt,headsep=18pt,footskip=24pt]{geometry}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{array}
+
+\renewcommand{\contentsname}{Table des matières}
+\renewcommand{\tablename}{Tableau}
+\renewcommand{\figurename}{Figure}
+
+\definecolor{primary}{RGB}{15, 45, 95}
+\definecolor{accent}{RGB}{37, 99, 235}
+\definecolor{tealaccent}{RGB}{13, 148, 136}
+\definecolor{tealbg}{RGB}{240, 253, 250}
+\definecolor{notebg}{RGB}{239, 246, 255}
+\definecolor{warnaccent}{RGB}{180, 83, 9}
+\definecolor{warnbg}{RGB}{255, 251, 235}
+\definecolor{sqlkw}{RGB}{0, 70, 150}
+\definecolor{sqlstr}{RGB}{163, 21, 21}
+\definecolor{sqlcmt}{RGB}{75, 115, 85}
+\definecolor{sqlbg}{RGB}{248, 250, 252}
+\definecolor{bordergray}{RGB}{203, 213, 225}
+\definecolor{mutedtext}{RGB}{71, 85, 105}
+
+\makeatletter
+\def\ps@reportstyle{%
+  \def\@oddhead{\vbox to \headheight{\vfill\hbox to \textwidth{\small\sffamily\color{mutedtext}Compte Rendu -- TP 3 : Vues, index et PL/SQL\hfill Mohamed Yassine Zrafi \,|\, ATD4TP8}\vspace{4pt}\color{bordergray}\hrule height 0.6pt}}%
+  \def\@oddfoot{\vbox to \footskip{\color{bordergray}\hrule height 0.6pt\vspace{5pt}\hbox to \textwidth{\small\sffamily\color{mutedtext}Ingénierie des Bases de Données -- LGLSI2\hfill Page \thepage}\vfill}}%
+  \let\@evenhead\@oddhead
+  \let\@evenfoot\@oddfoot
+}
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-3.2ex \@plus -1ex \@minus -.2ex}%
+  {1.6ex \@plus .2ex}%
+  {\normalfont\Large\sffamily\bfseries\color{primary}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-2.4ex \@plus -0.8ex \@minus -.2ex}%
+  {1.0ex \@plus .2ex}%
+  {\normalfont\large\sffamily\bfseries\color{accent}}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-1.8ex \@plus -0.5ex \@minus -.2ex}%
+  {0.6ex \@plus .2ex}%
+  {\normalfont\normalsize\sffamily\bfseries\color{primary}}}
+\makeatother
+
+\lstdefinelanguage{OraclePLSQL}{
+    morekeywords={
+        CREATE, OR, REPLACE, VIEW, TABLE, INDEX, DROP, ALTER, ADD, MODIFY,
+        CONSTRAINT, PRIMARY, KEY, FOREIGN, REFERENCES, DEFAULT, CHECK, NOT, NULL,
+        IN, BETWEEN, AND, OR, SELECT, FROM, WHERE, ORDER, BY, ASC, DESC, LIKE,
+        JOIN, LEFT, ON, GROUP, HAVING, COUNT, SUM, AVG, MIN, MAX, ROUND,
+        DISTINCT, INSERT, INTO, VALUES, UPDATE, SET, DELETE, COMMIT, NUMBER,
+        VARCHAR2, DATE, WITH, OPTION, AS, USER_INDEXES, DECLARE, BEGIN, END,
+        IF, THEN, ELSE, EXCEPTION, WHEN, NO_DATA_FOUND, FOR, LOOP,
+        DBMS_OUTPUT, PUT_LINE, SERVEROUTPUT, TYPE
+    },
+    sensitive=false,
+    morestring=[b]',
+    morecomment=[l]--
+}
+
+\lstset{
+    language=OraclePLSQL,
+    backgroundcolor=\color{sqlbg},
+    frame=single,
+    framerule=0.6pt,
+    rulecolor=\color{bordergray},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{sqlkw}\bfseries,
+    stringstyle=\color{sqlstr},
+    commentstyle=\color{sqlcmt}\itshape,
+    numbers=left,
+    numberstyle=\tiny\sffamily\color{mutedtext},
+    numbersep=8pt,
+    showstringspaces=false,
+    breaklines=true,
+    tabsize=4,
+    xleftmargin=14pt,
+    xrightmargin=4pt,
+    framexleftmargin=10pt,
+    aboveskip=6pt,
+    belowskip=6pt,
+    literate=
+      {é}{{\'e}}1 {è}{{\`e}}1 {ê}{{\^e}}1 {ë}{{\"e}}1
+      {à}{{\`a}}1 {â}{{\^a}}1 {ç}{{\c{c}}}1
+      {î}{{\^i}}1 {ï}{{\"i}}1 {ô}{{\^o}}1 {ù}{{\`u}}1 {û}{{\^u}}1
+      {É}{{\'E}}1 {È}{{\`E}}1 {Ê}{{\^E}}1 {À}{{\`A}}1
+}
+
+\newcommand{\qtitle}[1]{%
+    \vspace{7pt}\noindent%
+    \textcolor{accent}{\rule[-2pt]{3pt}{11pt}}\hspace{6pt}%
+    {\sffamily\bfseries\color{primary}#1}\par\nobreak\vspace{2pt}%
+}
+
+\newcommand{\resultbox}[1]{%
+    \begin{tcolorbox}[
+        colback=tealbg, colframe=tealaccent,
+        leftrule=3pt, rightrule=0.4pt, toprule=0.4pt, bottomrule=0.4pt,
+        arc=2pt, left=8pt, right=8pt, top=5pt, bottom=5pt,
+        before skip=2pt, after skip=8pt
+    ]
+    \small\textbf{\sffamily\color{tealaccent}Résultat attendu :} #1
+    \end{tcolorbox}%
+}
+
+\newcommand{\explainbox}[1]{%
+    \begin{tcolorbox}[
+        colback=warnbg, colframe=warnaccent,
+        leftrule=3pt, rightrule=0.4pt, toprule=0.4pt, bottomrule=0.4pt,
+        arc=2pt, left=8pt, right=8pt, top=5pt, bottom=5pt,
+        before skip=2pt, after skip=8pt
+    ]
+    \small\textbf{\sffamily\color{warnaccent}Explication :} #1
+    \end{tcolorbox}%
+}
+
+\pagestyle{reportstyle}
+\def\arraystretch{1.35}
+
+\begin{document}
+
+\begin{titlepage}
+    \begin{tikzpicture}[remember picture,overlay]
+        \fill[primary] (current page.north west) rectangle ([yshift=-5.1cm]current page.north east);
+        \fill[accent] ([yshift=-5.1cm]current page.north west) rectangle ([yshift=-5.32cm]current page.north east);
+        \fill[primary] ([yshift=1.4cm]current page.south west) rectangle (current page.south east);
+        \node[anchor=center, text=white, font=\sffamily\large] at ([yshift=0.7cm]current page.south) {Année universitaire 2026--2027};
+    \end{tikzpicture}
+
+    \vspace*{-0.3cm}
+    \begin{center}
+        {\color{white}\Large\sffamily\bfseries COMPTE RENDU DE TRAVAUX PRATIQUES\par}
+        \vspace{0.3cm}
+        {\color{white}\large\sffamily Faculté des Sciences de Monastir -- Département d'Informatique\par}
+        \vspace{0.15cm}
+        {\color{white!80!accent}\normalsize\sffamily Ingénierie des Bases de Données \quad|\quad LGLSI2 \quad|\quad Groupe : ATD4TP8\par}
+    \end{center}
+
+    \vspace{3.4cm}
+
+    \begin{center}
+        \begin{tcolorbox}[
+            width=4.2cm, halign=center,
+            colback=accent, colframe=accent, arc=8pt,
+            top=4pt, bottom=4pt
+        ]
+            {\color{white}\sffamily\bfseries\large TP N° 3}
+        \end{tcolorbox}
+        \vspace{0.4cm}
+        {\Huge\sffamily\bfseries\color{primary} Création de la base, vues, index \\ et introduction au PL/SQL\par}
+        \vspace{0.35cm}
+        {\large\sffamily\color{mutedtext} Base de données Gestion des Ventes sous Oracle\par}
+    \end{center}
+
+    \vspace{1.5cm}
+
+    \begin{tcolorbox}[
+        colback=sqlbg, colframe=accent,
+        leftrule=4pt, rightrule=0.6pt, toprule=0.6pt, bottomrule=0.6pt,
+        arc=3pt, left=14pt, right=14pt, top=12pt, bottom=12pt
+    ]
+        \begin{tabular}{@{}>{\sffamily\bfseries\color{primary}}r@{\hspace{14pt}}p{9.8cm}@{}}
+            Réalisé par : & \textbf{Mohamed Yassine Zrafi} \\
+            Groupe : & \textbf{ATD4TP8} \\
+            Encadré par : & Mme E. HKIRI / Mme Amani DALDOUL \\
+            Fichiers SQL : & \texttt{00\_creation\_base.sql}, \texttt{00\_donnees\_ventes.sql}, \texttt{01\_vues.sql}, \texttt{02\_index.sql}, \texttt{03\_plsql.sql} \\
+            Environnement : & Oracle SQL / PL/SQL (SQL Developer) \\
+        \end{tabular}
+    \end{tcolorbox}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Introduction et objectifs}
+Ce compte rendu présente la réalisation du \textbf{TP 3 : Création de la base, vues, index et introduction au PL/SQL}, appliqué à la base de données relationnelle de gestion des ventes sous Oracle.
+
+\begin{tcolorbox}[
+    colback=sqlbg, colframe=primary,
+    leftrule=3pt, rightrule=0.6pt, toprule=0.6pt, bottomrule=0.6pt,
+    arc=3pt, left=10pt, right=10pt, top=8pt, bottom=8pt,
+    title={\sffamily\bfseries Objectifs pédagogiques},
+    coltitle=white, colbacktitle=primary
+]
+\begin{itemize}
+    \item Créer les tables d'un schéma relationnel avec leurs contraintes (\texttt{PRIMARY KEY}, \texttt{FOREIGN KEY}, \texttt{NOT NULL}, \texttt{DEFAULT}) et charger le jeu de données.
+    \item Créer, interroger, modifier et supprimer des vues (\texttt{CREATE VIEW}, \texttt{WITH CHECK OPTION}, \texttt{DROP VIEW}), tout en identifiant les limites de mise à jour à travers une vue.
+    \item Créer et gérer des index sous Oracle et analyser leur pertinence selon les cas d'usage.
+    \item Rédiger des blocs PL/SQL anonymes utilisant des variables (\texttt{\%TYPE}), \texttt{SELECT INTO}, \\ \texttt{DBMS\_OUTPUT.PUT\_LINE}, des conditions, l'exception \texttt{NO\_DATA\_FOUND} et une boucle curseur \texttt{FOR}.
+\end{itemize}
+\end{tcolorbox}
+
+\section{Partie 0 : Création de la base et chargement des données}
+
+\subsection{Schéma de la base de ventes}
+\begin{table}[h!]
+    \centering
+    \begin{tabular}{|>{\ttfamily}l|>{\ttfamily}p{3.4cm}|>{\ttfamily}p{4.6cm}|p{4.2cm}|}
+        \noalign{\hrule height 1.2pt}
+        \normalfont\sffamily\bfseries\textcolor{primary}{Table} &
+        \normalfont\sffamily\bfseries\textcolor{primary}{Clé primaire} &
+        \normalfont\sffamily\bfseries\textcolor{primary}{Clés étrangères} &
+        \sffamily\bfseries\textcolor{primary}{Contraintes / Valeurs par défaut} \\
+        \noalign{\hrule height 1.0pt}
+        CLIENT & CODC & \normalfont -- & \texttt{CA DEFAULT 0 NOT NULL} \\
+        \hline
+        PRODUIT & CODP & \normalfont -- & \texttt{SEUIL DEFAULT 10 NOT NULL} \\
+        \hline
+        COMMANDE & NUMC & CODC $\rightarrow$ CLIENT & Toutes colonnes \texttt{NOT NULL} \\
+        \hline
+        PC & (NUMC, CODP) & NUMC $\rightarrow$ COMMANDE, CODP $\rightarrow$ PRODUIT & \texttt{QTEC NOT NULL} \\
+        \hline
+        FACTURE & NUMF & CODC $\rightarrow$ CLIENT & Toutes colonnes \texttt{NOT NULL} \\
+        \noalign{\hrule height 1.2pt}
+    \end{tabular}
+    \caption{Structure des tables de la base de ventes}
+\end{table}
+
+\subsection{Création des tables (\texttt{00\_creation\_base.sql})}
+\lstinputlisting{00_creation_base.sql}
+
+\subsection{Chargement des données (\texttt{00\_donnees\_ventes.sql})}
+Le fichier fourni \texttt{00\_donnees\_ventes.sql} insère les enregistrements dans l'ordre imposé par les dépendances référentielles : \texttt{CLIENT} (8 lignes), \texttt{PRODUIT} (12 lignes), \texttt{COMMANDE} (10 lignes), \texttt{PC} (18 lignes) puis \texttt{FACTURE} (9 lignes), suivi de \texttt{COMMIT} et d'une requête de vérification des cardinalités.
+
+\section{Partie 1 : Étude de cas -- Les vues (\texttt{01\_vues.sql})}
+
+\subsection{Exercice 1 : Création et interrogation des vues}
+
+\qtitle{1. Création de la vue \texttt{V\_CLIENTS}}
+\lstinputlisting[firstline=1,lastline=3]{01_vues.sql}
+
+\qtitle{2. Clients ayant un CA supérieur à 5\,000 DT (ordre décroissant)}
+\lstinputlisting[firstline=5,lastline=8]{01_vues.sql}
+\resultbox{\texttt{Ben Salem Hatem} (9\,000) et \texttt{Ben Salah Amine} (6\,900).}
+
+\qtitle{3. Création de la vue \texttt{V\_PRODUITS\_STOCK}}
+\lstinputlisting[firstline=10,lastline=12]{01_vues.sql}
+
+\qtitle{4. Produits dont la quantité en stock est inférieure au seuil}
+\lstinputlisting[firstline=14,lastline=16]{01_vues.sql}
+\resultbox{6 produits (\texttt{101 Souris filaire}, \texttt{103 Cle USB 32 Go}, \texttt{104 Disque dur externe}, \texttt{107 Casque audio}, \texttt{109 Imprimante}, \texttt{112 Sac ordinateur}).}
+
+\qtitle{5. Création de la vue \texttt{V\_CA\_CLIENT}}
+\lstinputlisting[firstline=18,lastline=22]{01_vues.sql}
+
+\qtitle{6. Clients dont le montant total des factures dépasse 1\,000 DT}
+\lstinputlisting[firstline=24,lastline=26]{01_vues.sql}
+\resultbox{clients \texttt{1} (6\,900), \texttt{2} (5\,000), \texttt{3} (1\,480), \texttt{7} (2\,400) et \texttt{8} (9\,000).}
+
+\qtitle{7. Suppression de la vue \texttt{V\_CLIENTS}}
+\lstinputlisting[firstline=28,lastline=28]{01_vues.sql}
+
+\subsection{Exercice 2 : Modification des données à travers une vue}
+
+\qtitle{1. Création de \texttt{V\_PRODUITS\_MODIFIABLES} avec \texttt{WITH CHECK OPTION}}
+\lstinputlisting[firstline=30,lastline=34]{01_vues.sql}
+
+\qtitle{2. Modification du prix d'un produit à travers la vue}
+\lstinputlisting[firstline=36,lastline=38]{01_vues.sql}
+
+\qtitle{3. Insertion d'un nouveau produit à travers la vue}
+La colonne \texttt{SEUIL} possédant la valeur par défaut \texttt{10}, l'insertion via la vue satisfait toutes les contraintes \texttt{NOT NULL} de la table \texttt{PRODUIT} ainsi que la condition \texttt{PU < 100}.
+\lstinputlisting[firstline=40,lastline=41]{01_vues.sql}
+
+\qtitle{4. Tentative de modification avec un prix $\ge$ 100 DT}
+\begin{lstlisting}
+UPDATE V_PRODUITS_MODIFIABLES
+SET PU = 120
+WHERE CODP = 101;
+\end{lstlisting}
+\explainbox{Oracle rejette cette modification avec l'erreur \texttt{ORA-01402} (\textit{view WITH CHECK OPTION where-clause violation}), car le nouveau prix (120~DT) ne respecte pas la condition \texttt{PU < 100} définie dans la vue.}
+
+\qtitle{5. Création de \texttt{V\_STATISTIQUES\_COMMANDES}}
+L'utilisation d'un \texttt{LEFT JOIN} combiné à \texttt{COUNT(PC.CODP)} garantit que les commandes sans ligne de produit (comme la commande \texttt{1008}) apparaissent avec un nombre de lignes égal à $0$.
+\lstinputlisting[firstline=43,lastline=47]{01_vues.sql}
+
+\qtitle{6. Tentative de modification à travers \texttt{V\_STATISTIQUES\_COMMANDES}}
+\begin{lstlisting}
+UPDATE V_STATISTIQUES_COMMANDES
+SET NB_LIGNES = 5
+WHERE NUMC = 1001;
+\end{lstlisting}
+\explainbox{La mise à jour échoue avec l'erreur Oracle \texttt{ORA-01732} (\textit{data manipulation operation not legal on this view}), car la vue contient une fonction d'agrégation (\texttt{COUNT}), une clause \texttt{GROUP BY} et une jointure : la correspondance ligne par ligne avec une table de base est impossible.}
+
+\section{Partie 2 : Index et optimisation des requêtes (\texttt{02\_index.sql})}
+
+\subsection{Exercice 3 : Création et utilisation des index}
+
+\qtitle{1 à 3. Création des index}
+\lstinputlisting[firstline=1,lastline=5]{02_index.sql}
+
+\qtitle{4 et 5. Requêtes de recherche utilisant les colonnes indexées}
+\lstinputlisting[firstline=7,lastline=13]{02_index.sql}
+
+\qtitle{6. Consultation des index de la table \texttt{COMMANDE} dans le dictionnaire Oracle}
+\lstinputlisting[firstline=15,lastline=17]{02_index.sql}
+
+\qtitle{7. Suppression de l'index \texttt{IDX\_PRODUIT\_LIB}}
+\lstinputlisting[firstline=19,lastline=19]{02_index.sql}
+
+\subsection{Exercice 4 : Choix et justification des index}
+\begin{tcolorbox}[
+    colback=sqlbg, colframe=bordergray,
+    leftrule=3pt, rightrule=0.6pt, toprule=0.6pt, bottomrule=0.6pt,
+    arc=3pt, left=10pt, right=10pt, top=8pt, bottom=8pt
+]
+\begin{enumerate}
+    \item \textbf{Recherche fréquente d'un client par son code :} Inutile de créer un nouvel index ; \texttt{CODC} étant la clé primaire de \texttt{CLIENT}, Oracle crée et maintient automatiquement un index unique dessus.
+    \item \textbf{Recherche fréquente des commandes d'un client par \texttt{codc} :} Très intéressante ; \texttt{CODC} est une clé étrangère dans \texttt{COMMANDE} (non indexée par défaut sous Oracle). L'index accélère les recherches et les jointures.
+    \item \textbf{Calcul du nombre total de produits de la table \texttt{PRODUIT} :} Peu utile ; un index supplémentaire n'est pas nécessaire pour \texttt{COUNT(*)}, Oracle pouvant déjà s'appuyer sur l'index de la clé primaire \texttt{CODP} (\texttt{NOT NULL}).
+    \item \textbf{Recherche des produits dont le prix est supérieur à une valeur donnée :} Intéressante uniquement si la table est volumineuse et la condition sélective (faible pourcentage de lignes retournées). Sinon, un balayage séquentiel (\texttt{FULL TABLE SCAN}) reste plus efficace.
+    \item \textbf{Mise à jour très fréquente d'une colonne sur laquelle un index existe :} Déconseillée / pénalisante ; chaque \texttt{UPDATE} sur une colonne indexée oblige Oracle à mettre à jour à la fois la table et la structure de l'index, ce qui ralentit les opérations d'écriture.
+\end{enumerate}
+\end{tcolorbox}
+
+\section{Partie 3 : Introduction au PL/SQL (\texttt{03\_plsql.sql})}
+
+\subsection{Exercice 5 : Variables et affichage}
+Ce bloc anonyme récupère le libellé et le prix d'un produit à l'aide de \texttt{SELECT INTO} et affiche le prix majoré de $10\%$ sans modifier la table.
+\lstinputlisting[firstline=1,lastline=17]{03_plsql.sql}
+
+\subsection{Exercice 6 : Conditions et exceptions}
+Ce bloc vérifie si la quantité en stock est inférieure au seuil et intercepte le cas d'un code produit inexistant grâce à l'exception prédéfinie \texttt{NO\_DATA\_FOUND}.
+\lstinputlisting[firstline=19,lastline=38]{03_plsql.sql}
+
+\subsection{Exercice 7 : Parcours d'une table avec un curseur \texttt{FOR}}
+Ce bloc parcourt l'ensemble des produits en alerte de stock (\texttt{QTES < SEUIL}), affiche leurs informations et comptabilise le nombre total de produits concernés.
+\lstinputlisting[firstline=40,lastline=60]{03_plsql.sql}
+
+\section{Conclusion}
+Ce TP a permis d'aborder le cycle complet de gestion d'une base de données sous Oracle : création structurée des tables avec contraintes, création et limites de mise à jour des vues, optimisation des requêtes par les index et écriture de premiers traitements procéduraux en PL/SQL.
+
+\end{document}

@@ -1,0 +1,3 @@
+Create a university-level mock exam based on my course materials.
+
+Include different exercise types and progressively challenging questions. Do not reveal the solutions until I finish. Then grade my answers and explain my mistakes.

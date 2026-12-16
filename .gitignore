@@ -1,0 +1,20 @@
+# Nested library repo (13 student-learning skills are already copied into .agents/skills/)
+_education-skills/
+
+# Eclipse / Java build & browser cache junk inside cours/
+**/.metadata/
+**/.settings/
+**/bin/
+*.class
+*.exe
+*.o
+
+# Python & OS noise
+__pycache__/
+*.pyc
+.pytest_cache/
+desktop.ini
+Thumbs.db
+.DS_Store
+*.lnk
+*.tmp

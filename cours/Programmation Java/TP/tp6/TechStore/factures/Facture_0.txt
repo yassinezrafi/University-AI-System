@@ -1,0 +1,7 @@
+Article 	 Quantite 	 Prix unitaire 
+PC-01 			 2			3200.0 
+SM-01 			 1			2450.5 
+
+------------------------------
+		 Total:	8850.5
+

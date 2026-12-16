@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarSpot — Iconic Car Gallery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-rbsA2VBKQhggwzxH7pPCaAqO46MgnOM80zW1RWuH61DGLwZJEdK2Kadq2F9CUG65" crossorigin="anonymous">
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="index.html">CarSpot</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                    aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="index.html">Gallery</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Cars
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="cars/Ford_Mustang_1964.html">Ford Mustang (1964½)</a></li>
+                                <li><a class="dropdown-item" href="cars/Ferrari_F40_1987.html">Ferrari F40 (1987)</a></li>
+                                <li><a class="dropdown-item" href="cars/Volkswagen_Beetle.html">Volkswagen Beetle</a></li>
+                                <li><a class="dropdown-item" href="cars/Lamborghini_Miura_1966.html">Lamborghini Miura (1966)</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <a class="btn btn-outline-light btn-sm" href="sign_in.html">Sign In</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-grow-1">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h1 class="display-5 fw-bold mb-2">Iconic Cars Collection</h1>
+                <p class="lead text-muted mb-0">Select any car below to explore its story, specifications, and photo gallery.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card h-100 car-card position-relative">
+                        <img src="../img/Ford_Mustang_1964/1.jpg" class="card-img-top car-card-img" alt="Ford Mustang 1964½">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div>
+                                    <span class="badge bg-dark">1964½</span>
+                                    <span class="badge bg-secondary">Pony Car</span>
+                                </div>
+                               
+                            </div>
+                            <h2 class="h4 card-title fw-bold">Ford Mustang (1964½)</h2>
+                            <p class="card-text text-muted mb-3">The beginning of the American pony car revolution.</p>
+                            <a href="cars/Ford_Mustang_1964.html" class="btn btn-outline-dark mt-auto stretched-link">View Car</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100 car-card position-relative">
+                        <img src="../img/Ferrari_F40_1987/1.jpg" class="card-img-top car-card-img" alt="Ferrari F40 1987">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div>
+                                    <span class="badge bg-dark">1987</span>
+                                    <span class="badge bg-secondary">Supercar</span>
+                                </div>
+                                
+                            </div>
+                            <h2 class="h4 card-title fw-bold">Ferrari F40 (1987)</h2>
+                            <p class="card-text text-muted mb-3">A racing spirit built for the road.</p>
+                            <a href="cars/Ferrari_F40_1987.html" class="btn btn-outline-dark mt-auto stretched-link">View Car</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100 car-card position-relative">
+                        <img src="../img/Volkswagen_Beetle/1.jpg" class="card-img-top car-card-img" alt="Volkswagen Beetle">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div>
+                                    <span class="badge bg-dark">1938</span>
+                                    <span class="badge bg-secondary">Compact Car</span>
+                                </div>
+                               
+                            </div>
+                            <h2 class="h4 card-title fw-bold">Volkswagen Beetle</h2>
+                            <p class="card-text text-muted mb-3">A simple design that became a worldwide symbol.</p>
+                            <a href="cars/Volkswagen_Beetle.html" class="btn btn-outline-dark mt-auto stretched-link">View Car</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card h-100 car-card position-relative">
+                        <img src="../img/Lamborghini_Miura_1966/1.jpg" class="card-img-top car-card-img" alt="Lamborghini Miura 1966">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div>
+                                    <span class="badge bg-dark">1966</span>
+                                    <span class="badge bg-secondary">Supercar</span>
+                                </div>
+                               
+                            </div>
+                            <h2 class="h4 card-title fw-bold">Lamborghini Miura (1966)</h2>
+                            <p class="card-text text-muted mb-3">The car that changed the shape of supercars.</p>
+                            <a href="cars/Lamborghini_Miura_1966.html" class="btn btn-outline-dark mt-auto stretched-link">View Car</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-dark text-light py-4 mt-auto">
+        <div class="container">
+            <div class="row align-items-center gy-2">
+                <div class="col-md-6 text-center text-md-start">
+                    <span class="fw-bold">CarSpot</span>
+                    <span class="text-muted ms-2"> 2026 Iconic Cars Gallery</span>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="index.html" class="link-light text-decoration-none me-3">Gallery</a>
+                    <a href="cars/Ford_Mustang_1964.html" class="link-secondary text-decoration-none me-3">Mustang</a>
+                    <a href="cars/Ferrari_F40_1987.html" class="link-secondary text-decoration-none me-3">F40</a>
+                    <a href="cars/Volkswagen_Beetle.html" class="link-secondary text-decoration-none me-3">Beetle</a>
+                    <a href="cars/Lamborghini_Miura_1966.html" class="link-secondary text-decoration-none">Miura</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-kenU1KFdBIe4zVF0s0G1M5b4hcpxyD9F7jL+jjXkk+Q2h455rYXK/7HAuoJl+0I4"
+        crossorigin="anonymous"></script>
+    
+</body>
+
+</html>
